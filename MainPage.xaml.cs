@@ -7,6 +7,7 @@ public partial class MainPage : ContentPage
     private const string ThemeKey = "theme", CopiesKey = "copies";
     private readonly CardPreview _preview = new();
     private int _copies = SheetPdf.MaxCopies;
+    private int _length = CardData.DefaultLength;
 
     public MainPage()
     {
@@ -19,6 +20,9 @@ public partial class MainPage : ContentPage
         ThemePicker.SelectedIndex = Math.Max(0, Array.FindIndex(CardTheme.All, t => t.Name == saved));
         CopiesPicker.ItemsSource = Enumerable.Range(1, SheetPdf.MaxCopies).Select(n => n.ToString()).ToList();
         CopiesPicker.SelectedIndex = Math.Clamp(Preferences.Default.Get(CopiesKey, SheetPdf.MaxCopies), 1, SheetPdf.MaxCopies) - 1;
+        // Not remembered between runs: it would leave the password's length on the computer.
+        LengthPicker.ItemsSource = Enumerable.Range(CardData.MinLength, CardData.MaxLength - CardData.MinLength + 1).Select(n => n.ToString()).ToList();
+        LengthPicker.SelectedIndex = CardData.DefaultLength - CardData.MinLength;
         Refresh();
     }
 
@@ -40,6 +44,14 @@ public partial class MainPage : ContentPage
         _copies = CopiesPicker.SelectedIndex + 1;
         CopiesLabel.Text = $"You get {_copies} {(_copies == 1 ? "copy" : "copies")} on one A4 page, at credit card size.";
         Preferences.Default.Set(CopiesKey, _copies);
+    }
+
+    private void OnLengthChanged(object? sender, EventArgs e)
+    {
+        if (LengthPicker.SelectedIndex < 0) return;
+        _length = LengthPicker.SelectedIndex + CardData.MinLength;
+        PasswordEntry.Placeholder = $"Up to {_length} characters";
+        Refresh();
     }
 
     /// <summary>Recolors the window and redraws the card.</summary>
@@ -65,7 +77,7 @@ public partial class MainPage : ContentPage
     /// <summary>Checks the form and redraws the card. Returns the card when it can be printed.</summary>
     private CardData? Refresh()
     {
-        var (card, error) = CardData.Create(TitleEntry.Text, HintEntry.Text, PasswordEntry.Text, ChangedPicker.Date, BlankEntry.Text);
+        var (card, error) = CardData.Create(TitleEntry.Text, HintEntry.Text, PasswordEntry.Text, _length, ChangedPicker.Date, BlankEntry.Text);
         ErrorLabel.Text = error ?? "";
         ErrorLabel.IsVisible = error is not null;
         PrintButton.IsEnabled = CreateButton.IsEnabled = card is not null;
@@ -118,6 +130,7 @@ public partial class MainPage : ContentPage
     private void OnClearClicked(object? sender, EventArgs e)
     {
         TitleEntry.Text = HintEntry.Text = PasswordEntry.Text = BlankEntry.Text = "";
+        LengthPicker.SelectedIndex = CardData.DefaultLength - CardData.MinLength;
         ChangedPicker.Date = DateTime.Today;
         ShowCheck.IsChecked = false;
         PdfFile.DeleteAll();

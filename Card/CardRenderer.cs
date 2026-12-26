@@ -47,12 +47,19 @@ public static class CardRenderer
 
         var characters = card.Password.EnumerateRunes().ToList();
         const int perRow = 12;
-        const double boxWidth = 63.75, boxHeight = 96, step = 72.75;
-        for (var i = 0; i < CardData.MaxCharacters; i++)
+        const double boxWidth = 63.75, step = 72.75;
+        // Three rows only fit with slightly lower boxes.
+        var (firstTop, rowStep, boxHeight, textSize) = ((card.Length + perRow - 1) / perRow) switch
         {
-            double left = 54 + i % perRow * step, top = 186 + i / perRow * 150, middle = left + boxWidth / 2;
+            1 => (261.0, 0.0, 96.0, 68.0),
+            2 => (186.0, 150.0, 96.0, 68.0),
+            _ => (150.0, 122.0, 80.0, 60.0),
+        };
+        for (var i = 0; i < card.Length; i++)
+        {
+            double left = 54 + i % perRow * step, top = firstTop + i / perRow * rowStep, middle = left + boxWidth / 2;
             var box = Outline.RoundRect(left + 1.5, top + 1.5, boxWidth - 3, boxHeight - 3, 9);
-            var dot = Outline.Circle(middle, top + 115.5, 9);
+            var dot = Outline.Circle(middle, top + boxHeight + 19.5, 9);
             Fill(White, box);
             Stroke(box);
 
@@ -62,9 +69,9 @@ public static class CardRenderer
             Stroke(dot);
 
             if (!printed) continue;
-            if (hidden) { Fill(theme.Ink, Outline.Circle(middle, top + 48, 9)); continue; }
+            if (hidden) { Fill(theme.Ink, Outline.Circle(middle, top + boxHeight / 2, 9)); continue; }
             var text = characters[i].Value == ' ' ? "␣" : characters[i].ToString();
-            Fill(theme.Ink, font.Text(text, middle - font.Measure(text, 68) / 2, top + 71, 68));
+            Fill(theme.Ink, font.Text(text, middle - font.Measure(text, textSize) / 2, top + boxHeight / 2 + textSize * 0.34, textSize));
         }
 
         Fill(theme.Accent, Outline.Circle(64.5, 540, 10.5));

@@ -27,10 +27,18 @@
                 </VerticalStackLayout>
 
                 <VerticalStackLayout Spacing="6">
-                    <Label Text="Password" FontFamily="MonoBold" />
-                    <Entry x:Name="PasswordEntry" IsPassword="True" MaxLength="24" Placeholder="Up to 24 characters"
-                           IsSpellCheckEnabled="False" IsTextPredictionEnabled="False"
-                           SemanticProperties.Description="Password" TextChanged="OnFormChanged" />
+                    <Grid ColumnDefinitions="*,96" ColumnSpacing="12">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Password" FontFamily="MonoBold" />
+                            <Entry x:Name="PasswordEntry" IsPassword="True" MaxLength="36"
+                                   IsSpellCheckEnabled="False" IsTextPredictionEnabled="False"
+                                   SemanticProperties.Description="Password" TextChanged="OnFormChanged" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="Length" FontFamily="MonoBold" />
+                            <Picker x:Name="LengthPicker" SemanticProperties.Description="Password length" SelectedIndexChanged="OnLengthChanged" />
+                        </VerticalStackLayout>
+                    </Grid>
                     <HorizontalStackLayout Spacing="8">
                         <CheckBox x:Name="ShowCheck" Color="{DynamicResource Accent}"
                                   SemanticProperties.Description="Show password" CheckedChanged="OnShowChanged" />

@@ -1,6 +1,6 @@
 # Password Card
 
-A .NET MAUI app for Windows and Mac. Fill in the form, then print it or make a PDF: one A4 page with one, two or three copies of the same card, each at credit card size (85.6 × 54 mm). Pick a theme to change the colors and the picture.
+A .NET MAUI app for Windows and Mac. Fill in the form, then print it or make a PDF: one A4 page with one, two or three copies of the same card, each at credit card size (85.6 × 54 mm). Choose how many boxes the card has, from 4 to 36, to suit your password. Pick a theme to change the colors and the picture.
 
 ## Run it on Windows
 
