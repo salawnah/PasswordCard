@@ -22,7 +22,7 @@ Install Inno Setup 6, then:
 powershell -ExecutionPolicy Bypass -File installer\build.ps1
 ```
 
-The installer goes to `installer/output`. It contains everything the app needs, including .NET and the font.
+The installer goes to `installer/output`, which Git ignores. Attach it to a new release on GitHub; finished versions are on the [Releases page](https://github.com/salawnah/PasswordCard/releases). It contains everything the app needs, including .NET and the font.
 
 The icon is `Resources/AppIcon/appicon.svg`. After changing it, run `installer\make-icons.ps1` the same way, then build again.
 

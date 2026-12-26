@@ -1,7 +1,8 @@
-# Build output. Finished installers in installer/output are kept in git.
+# Build output. Finished installers go on the GitHub Releases page.
 bin/
 obj/
 installer/publish/
+installer/output/
 
 # Editor files
 .vs/
