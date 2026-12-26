@@ -1,0 +1,115 @@
+using PasswordCard.Card;
+
+namespace PasswordCard;
+
+public partial class MainPage : ContentPage
+{
+    private const string ThemeKey = "theme";
+    private readonly CardPreview _preview = new();
+
+    public MainPage()
+    {
+        InitializeComponent();
+        ChangedPicker.Date = DateTime.Today;
+        Preview.Drawable = _preview;
+        ThemePicker.ItemsSource = CardTheme.All.Select(t => t.Name).ToList();
+        // The theme from last time, or the first one if there is none or it no longer exists.
+        var saved = Preferences.Default.Get(ThemeKey, "");
+        ThemePicker.SelectedIndex = Math.Max(0, Array.FindIndex(CardTheme.All, t => t.Name == saved));
+        Refresh();
+    }
+
+    private void OnFormChanged(object? sender, TextChangedEventArgs e) => Refresh();
+
+    private void OnDateSelected(object? sender, DateChangedEventArgs e) => Refresh();
+
+    private void OnThemeChanged(object? sender, EventArgs e)
+    {
+        if (ThemePicker.SelectedIndex < 0) return;
+        var theme = CardTheme.All[ThemePicker.SelectedIndex];
+        ApplyTheme(theme);
+        Preferences.Default.Set(ThemeKey, theme.Name);
+    }
+
+    /// <summary>Recolors the window and redraws the card.</summary>
+    private void ApplyTheme(CardTheme theme)
+    {
+        static Color Opaque(uint rgb) => Color.FromUint(0xFF000000 | rgb);
+        var resources = Application.Current!.Resources;
+        resources["Ink"] = Opaque(theme.Ink);
+        resources["Accent"] = Opaque(theme.Accent);
+        resources["Paper"] = Opaque(theme.Paper);
+        resources["Placeholder"] = Opaque(theme.Ink).WithAlpha(0.7f);
+        _preview.Theme = theme;
+        Preview.Invalidate();
+    }
+
+    private void OnShowChanged(object? sender, CheckedChangedEventArgs e)
+    {
+        PasswordEntry.IsPassword = !e.Value;
+        _preview.Hidden = !e.Value;
+        Preview.Invalidate();
+    }
+
+    /// <summary>Checks the form and redraws the card. Returns the card when it can be printed.</summary>
+    private CardData? Refresh()
+    {
+        var (card, error) = CardData.Create(TitleEntry.Text, HintEntry.Text, PasswordEntry.Text, ChangedPicker.Date, BlankEntry.Text);
+        ErrorLabel.Text = error ?? "";
+        ErrorLabel.IsVisible = error is not null;
+        PrintButton.IsEnabled = CreateButton.IsEnabled = card is not null;
+        if (card is not null)
+        {
+            _preview.Card = card;
+            Preview.Invalidate();
+        }
+        return card;
+    }
+
+    private async void OnPrintClicked(object? sender, EventArgs e)
+    {
+        if (Refresh() is not { } card) return;
+        PrintButton.IsEnabled = false;
+        try
+        {
+            await CardPrinter.PrintAsync(Window, card, _preview.Theme);
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlertAsync("Couldn’t print", ex.Message, "OK");
+        }
+        finally
+        {
+            Refresh();
+        }
+    }
+
+    private async void OnCreateClicked(object? sender, EventArgs e)
+    {
+        if (Refresh() is not { } card) return;
+        CreateButton.IsEnabled = false;
+        try
+        {
+            var path = await PdfFile.WriteAsync(SheetPdf.Create(card, _preview.Theme));
+            var opened = await Launcher.Default.OpenAsync(new OpenFileRequest("Password card", new ReadOnlyFile(path, "application/pdf")));
+            if (!opened) await DisplayAlertAsync("Couldn’t open the PDF", "Install a PDF viewer, then try again.", "OK");
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlertAsync("Couldn’t create the PDF", ex.Message, "OK");
+        }
+        finally
+        {
+            CreateButton.IsEnabled = true;
+        }
+    }
+
+    private void OnClearClicked(object? sender, EventArgs e)
+    {
+        TitleEntry.Text = HintEntry.Text = PasswordEntry.Text = BlankEntry.Text = "";
+        ChangedPicker.Date = DateTime.Today;
+        ShowCheck.IsChecked = false;
+        PdfFile.DeleteAll();
+        Refresh();
+    }
+}

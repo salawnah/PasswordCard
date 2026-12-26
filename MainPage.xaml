@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PasswordCard.MainPage"
+             Title="Password Card"
+             BackgroundColor="White">
+
+    <Grid ColumnDefinitions="380,*">
+
+        <ScrollView BackgroundColor="{DynamicResource Paper}">
+            <VerticalStackLayout Padding="28" Spacing="16">
+
+                <Label Text="Password card" FontFamily="MonoBold" FontSize="26" SemanticProperties.HeadingLevel="Level1" />
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Title" FontFamily="MonoBold" />
+                    <Entry x:Name="TitleEntry" Placeholder="Optional" MaxLength="24"
+                           SemanticProperties.Description="Title" TextChanged="OnFormChanged" />
+                    <Label Text="Goes on the picture side." FontSize="13" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Hint" FontFamily="MonoBold" />
+                    <Entry x:Name="HintEntry" Placeholder="Something only you get" MaxLength="30"
+                           SemanticProperties.Description="Hint" TextChanged="OnFormChanged" />
+                    <Label Text="Don’t name the website or bank." FontSize="13" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Password" FontFamily="MonoBold" />
+                    <Entry x:Name="PasswordEntry" IsPassword="True" MaxLength="24" Placeholder="Up to 24 characters"
+                           IsSpellCheckEnabled="False" IsTextPredictionEnabled="False"
+                           SemanticProperties.Description="Password" TextChanged="OnFormChanged" />
+                    <HorizontalStackLayout Spacing="8">
+                        <CheckBox x:Name="ShowCheck" Color="{DynamicResource Accent}"
+                                  SemanticProperties.Description="Show password" CheckedChanged="OnShowChanged" />
+                        <Label Text="Show password" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Boxes to leave empty" FontFamily="MonoBold" />
+                    <Entry x:Name="BlankEntry" Placeholder="For example 3, 8"
+                           SemanticProperties.Description="Boxes to leave empty" TextChanged="OnFormChanged" />
+                    <Label Text="Memorize these characters, so a lost card isn’t enough to get in." FontSize="13" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Password changed on" FontFamily="MonoBold" />
+                    <DatePicker x:Name="ChangedPicker" Format="dd MMM yyyy"
+                                SemanticProperties.Description="Password changed on" DateSelected="OnDateSelected" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Theme" FontFamily="MonoBold" />
+                    <Picker x:Name="ThemePicker" SemanticProperties.Description="Theme" SelectedIndexChanged="OnThemeChanged" />
+                </VerticalStackLayout>
+
+                <Label x:Name="ErrorLabel" TextColor="{DynamicResource Accent}" FontFamily="MonoBold" IsVisible="False" />
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                    <Button x:Name="PrintButton" Text="Print" Clicked="OnPrintClicked"
+                            BackgroundColor="{DynamicResource Accent}" TextColor="White" />
+                    <Button x:Name="CreateButton" Grid.Column="1" Text="Create PDF" Clicked="OnCreateClicked"
+                            BackgroundColor="{DynamicResource Accent}" TextColor="White" />
+                </Grid>
+                <Button Text="Clear form" Clicked="OnClearClicked"
+                        BackgroundColor="Transparent" TextColor="{DynamicResource Accent}" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Grid Grid.Column="1" RowDefinitions="*,Auto" Padding="32" RowSpacing="16">
+            <GraphicsView x:Name="Preview" SemanticProperties.Description="Preview of the card, front and back" />
+            <Label Grid.Row="1" HorizontalTextAlignment="Center"
+                   Text="You get 3 copies on one A4 page, at credit card size." />
+        </Grid>
+    </Grid>
+</ContentPage>

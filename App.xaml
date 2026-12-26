@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PasswordCard.App"
+             UserAppTheme="Light">
+    <Application.Resources>
+        <!-- Ink, Accent, Paper and Placeholder come from the chosen theme: see MainPage.ApplyTheme. -->
+
+        <Style TargetType="Label">
+            <Setter Property="FontFamily" Value="MonoRegular" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="TextColor" Value="{DynamicResource Ink}" />
+        </Style>
+        <Style TargetType="Entry">
+            <Setter Property="FontFamily" Value="MonoRegular" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="TextColor" Value="{DynamicResource Ink}" />
+            <Setter Property="PlaceholderColor" Value="{DynamicResource Placeholder}" />
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="MinimumHeightRequest" Value="44" />
+        </Style>
+        <Style TargetType="DatePicker">
+            <Setter Property="FontFamily" Value="MonoRegular" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="TextColor" Value="{DynamicResource Ink}" />
+            <Setter Property="MinimumHeightRequest" Value="44" />
+        </Style>
+        <Style TargetType="Picker">
+            <Setter Property="FontFamily" Value="MonoRegular" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="TextColor" Value="{DynamicResource Ink}" />
+            <Setter Property="MinimumHeightRequest" Value="44" />
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="FontFamily" Value="MonoBold" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="MinimumHeightRequest" Value="48" />
+        </Style>
+    </Application.Resources>
+</Application>

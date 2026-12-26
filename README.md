@@ -1,0 +1,57 @@
+# Password Card
+
+A .NET MAUI app for Windows and Mac. Fill in the form, then print it or make a PDF: one A4 page with three copies of the same card, each at credit card size (85.6 × 54 mm). Pick a theme to change the colors and the picture.
+
+## Run it on Windows
+
+1. Install the .NET 10 SDK, or Visual Studio 2026 with the ".NET Multi-platform App UI development" workload.
+2. In a terminal, inside this folder:
+
+```
+dotnet workload install maui
+dotnet run -f net10.0-windows10.0.19041.0
+```
+
+Or open `PasswordCard.csproj` in Visual Studio and press F5.
+
+## Make a Windows installer
+
+Install Inno Setup 6, then:
+
+```
+powershell -ExecutionPolicy Bypass -File installer\build.ps1
+```
+
+The installer goes to `installer/output`. It contains everything the app needs, including .NET and the font.
+
+The icon is `Resources/AppIcon/appicon.svg`. After changing it, run `installer\make-icons.ps1` the same way, then build again.
+
+## Run it on a Mac
+
+Install the .NET 10 SDK and Xcode, then:
+
+```
+sudo dotnet workload install maui
+dotnet build -t:Run -f net10.0-maccatalyst
+```
+
+## Privacy
+
+- The app has no network code and never saves what you type. It remembers only the theme you picked.
+- **Print** opens the system print dialog and the app writes no file. The system’s print queue, and some printers, may keep the job for a while.
+- The PDF is a temporary file. The app deletes it when you clear the form, make another PDF, or close or reopen the app. A PDF that is still open in a viewer is deleted the next time the app starts.
+- A copy you save from the PDF viewer is yours to delete.
+
+## Where things are
+
+| File | What it does |
+|---|---|
+| `MainPage.xaml`, `MainPage.xaml.cs` | The form |
+| `Card/CardData.cs` | Form checks and limits |
+| `Card/CardRenderer.cs` | The card layout: text and boxes |
+| `Card/CardTheme.cs` | The themes: colors and front pictures |
+| `Card/SheetPdf.cs` | The A4 page and the number of copies |
+| `Platforms/*/CardPrinter.cs` | Printing on Windows and Mac |
+| `Card/CardFont.cs`, `Card/PdfPage.cs` | Letter shapes and PDF writing |
+
+Font: JetBrains Mono NL, under the SIL Open Font License (`Resources/JetBrainsMono-OFL.txt`).
