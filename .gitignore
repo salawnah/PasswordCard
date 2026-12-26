@@ -1,0 +1,8 @@
+# Build output. Finished installers in installer/output are kept in git.
+bin/
+obj/
+installer/publish/
+
+# Editor files
+.vs/
+*.user
