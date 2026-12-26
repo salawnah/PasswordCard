@@ -14,7 +14,7 @@ public static class CardPrinter
     private static PrintDocument? _document;
     private static IPrintDocumentSource? _source;
 
-    public static async Task PrintAsync(Window window, CardData card, CardTheme theme)
+    public static async Task PrintAsync(Window window, CardData card, CardTheme theme, int copies)
     {
         if (!PrintManager.IsSupported()) throw new InvalidOperationException("Printing isn’t available on this computer.");
 
@@ -26,7 +26,7 @@ public static class CardPrinter
         }
 
         var page = new XamlSurface(SheetPdf.PageWidth, SheetPdf.PageHeight);
-        SheetPdf.Draw(page, card, theme);
+        SheetPdf.Draw(page, card, theme, copies);
 
         var document = new PrintDocument();
         document.Paginate += (_, _) => document.SetPreviewPageCount(1, PreviewPageCountType.Final);

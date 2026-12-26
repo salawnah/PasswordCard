@@ -1,6 +1,6 @@
 # Password Card
 
-A .NET MAUI app for Windows and Mac. Fill in the form, then print it or make a PDF: one A4 page with three copies of the same card, each at credit card size (85.6 × 54 mm). Pick a theme to change the colors and the picture.
+A .NET MAUI app for Windows and Mac. Fill in the form, then print it or make a PDF: one A4 page with one, two or three copies of the same card, each at credit card size (85.6 × 54 mm). Pick a theme to change the colors and the picture.
 
 ## Run it on Windows
 
@@ -37,7 +37,7 @@ dotnet build -t:Run -f net10.0-maccatalyst
 
 ## Privacy
 
-- The app has no network code and never saves what you type. It remembers only the theme you picked.
+- The app has no network code and never saves what you type. It remembers only the theme and the number of copies you picked.
 - **Print** opens the system print dialog and the app writes no file. The system’s print queue, and some printers, may keep the job for a while.
 - The PDF is a temporary file. The app deletes it when you clear the form, make another PDF, or close or reopen the app. A PDF that is still open in a viewer is deleted the next time the app starts.
 - A copy you save from the PDF viewer is yours to delete.
@@ -50,7 +50,7 @@ dotnet build -t:Run -f net10.0-maccatalyst
 | `Card/CardData.cs` | Form checks and limits |
 | `Card/CardRenderer.cs` | The card layout: text and boxes |
 | `Card/CardTheme.cs` | The themes: colors and front pictures |
-| `Card/SheetPdf.cs` | The A4 page and the number of copies |
+| `Card/SheetPdf.cs` | The A4 page and where the copies go |
 | `Platforms/*/CardPrinter.cs` | Printing on Windows and Mac |
 | `Card/CardFont.cs`, `Card/PdfPage.cs` | Letter shapes and PDF writing |
 

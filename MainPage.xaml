@@ -51,10 +51,16 @@
                                 SemanticProperties.Description="Password changed on" DateSelected="OnDateSelected" />
                 </VerticalStackLayout>
 
-                <VerticalStackLayout Spacing="6">
-                    <Label Text="Theme" FontFamily="MonoBold" />
-                    <Picker x:Name="ThemePicker" SemanticProperties.Description="Theme" SelectedIndexChanged="OnThemeChanged" />
-                </VerticalStackLayout>
+                <Grid ColumnDefinitions="*,96" ColumnSpacing="12">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Theme" FontFamily="MonoBold" />
+                        <Picker x:Name="ThemePicker" SemanticProperties.Description="Theme" SelectedIndexChanged="OnThemeChanged" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" Spacing="6">
+                        <Label Text="Copies" FontFamily="MonoBold" />
+                        <Picker x:Name="CopiesPicker" SemanticProperties.Description="Copies on the page" SelectedIndexChanged="OnCopiesChanged" />
+                    </VerticalStackLayout>
+                </Grid>
 
                 <Label x:Name="ErrorLabel" TextColor="{DynamicResource Accent}" FontFamily="MonoBold" IsVisible="False" />
 
@@ -71,8 +77,7 @@
 
         <Grid Grid.Column="1" RowDefinitions="*,Auto" Padding="32" RowSpacing="16">
             <GraphicsView x:Name="Preview" SemanticProperties.Description="Preview of the card, front and back" />
-            <Label Grid.Row="1" HorizontalTextAlignment="Center"
-                   Text="You get 3 copies on one A4 page, at credit card size." />
+            <Label x:Name="CopiesLabel" Grid.Row="1" HorizontalTextAlignment="Center" />
         </Grid>
     </Grid>
 </ContentPage>

@@ -4,8 +4,9 @@ namespace PasswordCard;
 
 public partial class MainPage : ContentPage
 {
-    private const string ThemeKey = "theme";
+    private const string ThemeKey = "theme", CopiesKey = "copies";
     private readonly CardPreview _preview = new();
+    private int _copies = SheetPdf.MaxCopies;
 
     public MainPage()
     {
@@ -16,6 +17,8 @@ public partial class MainPage : ContentPage
         // The theme from last time, or the first one if there is none or it no longer exists.
         var saved = Preferences.Default.Get(ThemeKey, "");
         ThemePicker.SelectedIndex = Math.Max(0, Array.FindIndex(CardTheme.All, t => t.Name == saved));
+        CopiesPicker.ItemsSource = Enumerable.Range(1, SheetPdf.MaxCopies).Select(n => n.ToString()).ToList();
+        CopiesPicker.SelectedIndex = Math.Clamp(Preferences.Default.Get(CopiesKey, SheetPdf.MaxCopies), 1, SheetPdf.MaxCopies) - 1;
         Refresh();
     }
 
@@ -29,6 +32,14 @@ public partial class MainPage : ContentPage
         var theme = CardTheme.All[ThemePicker.SelectedIndex];
         ApplyTheme(theme);
         Preferences.Default.Set(ThemeKey, theme.Name);
+    }
+
+    private void OnCopiesChanged(object? sender, EventArgs e)
+    {
+        if (CopiesPicker.SelectedIndex < 0) return;
+        _copies = CopiesPicker.SelectedIndex + 1;
+        CopiesLabel.Text = $"You get {_copies} {(_copies == 1 ? "copy" : "copies")} on one A4 page, at credit card size.";
+        Preferences.Default.Set(CopiesKey, _copies);
     }
 
     /// <summary>Recolors the window and redraws the card.</summary>
@@ -72,7 +83,7 @@ public partial class MainPage : ContentPage
         PrintButton.IsEnabled = false;
         try
         {
-            await CardPrinter.PrintAsync(Window, card, _preview.Theme);
+            await CardPrinter.PrintAsync(Window, card, _preview.Theme, _copies);
         }
         catch (Exception ex)
         {
@@ -90,7 +101,7 @@ public partial class MainPage : ContentPage
         CreateButton.IsEnabled = false;
         try
         {
-            var path = await PdfFile.WriteAsync(SheetPdf.Create(card, _preview.Theme));
+            var path = await PdfFile.WriteAsync(SheetPdf.Create(card, _preview.Theme, _copies));
             var opened = await Launcher.Default.OpenAsync(new OpenFileRequest("Password card", new ReadOnlyFile(path, "application/pdf")));
             if (!opened) await DisplayAlertAsync("Couldn’t open the PDF", "Install a PDF viewer, then try again.", "OK");
         }
