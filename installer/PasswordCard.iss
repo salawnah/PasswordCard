@@ -54,5 +54,7 @@ Filename: "{app}\PasswordCard.exe"; Description: "{cm:LaunchProgram,Password Car
 
 [UninstallDelete]
 ; The saved theme and any leftover PDF, which would hold a real password.
+Type: filesandordirs; Name: "{localappdata}\User Name\com.alawnah.passwordcard"
+; The same, from version 1.2 and earlier.
 Type: filesandordirs; Name: "{localappdata}\User Name\com.example.passwordcard"
 Type: dirifempty; Name: "{localappdata}\User Name"
