@@ -4,6 +4,16 @@ A .NET MAUI app for Windows and Mac. Fill in the form, then print it or make a P
 
 > **This is not a password manager.** Password Card only helps you keep a password offline, on a printed card. It doesn’t store, fill in, sync or recover your passwords. Anyone who finds the card can read what’s on it, so keep it somewhere safe and leave a few boxes empty for characters you memorize.
 
+## Screenshots
+
+The passwords in these pictures are fake.
+
+<img src="docs/screenshots/sunset.png" width="600" alt="The form on the left and a preview of the card on the right, in the Sunset theme. Boxes 3 and 8 of the password are left empty.">
+
+| Ocean, 12 boxes | City night, 36 boxes |
+|---|---|
+| <img src="docs/screenshots/ocean.png" width="400" alt="The app in the Ocean theme, with a card of 12 boxes in one row."> | <img src="docs/screenshots/city-night.png" width="400" alt="The app in the City night theme, with a card of 36 boxes in three rows."> |
+
 ## Run it on Windows
 
 1. Install the .NET 10 SDK, or Visual Studio 2026 with the ".NET Multi-platform App UI development" workload.
