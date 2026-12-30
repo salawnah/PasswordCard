@@ -2,6 +2,8 @@
 
 A .NET MAUI app for Windows and Mac. Fill in the form, then print it or make a PDF: one A4 page with one, two or three copies of the same card, each at credit card size (85.6 × 54 mm). Choose how many boxes the card has, from 4 to 36, to suit your password. Pick a theme to change the colors and the picture.
 
+> **This is not a password manager.** Password Card only helps you keep a password offline, on a printed card. It doesn’t store, fill in, sync or recover your passwords. Anyone who finds the card can read what’s on it, so keep it somewhere safe and leave a few boxes empty for characters you memorize.
+
 ## Run it on Windows
 
 1. Install the .NET 10 SDK, or Visual Studio 2026 with the ".NET Multi-platform App UI development" workload.
