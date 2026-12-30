@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Password Card: print a password at credit card size</title>
+<meta name="description" content="Password Card is a free app for Windows and Mac. It prints a password on a credit card size card, with the boxes you choose left empty.">
+<link rel="icon" type="image/svg+xml" href="images/icon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="top wrap">
+  <a class="brand" href="index.html"><img src="images/icon.svg" alt="" width="36" height="36">Password Card</a>
+  <nav aria-label="Main">
+    <a href="#make">How it works</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#download">Download</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero wrap">
+    <div class="intro">
+      <h1>Keep your password on a card, and part of it in your head.</h1>
+      <div>
+        <p>Password Card is a free app for Windows and Mac. It prints your password at credit card size and leaves the boxes you choose empty.</p>
+        <p class="actions"><a class="button" href="#download">Download the app</a></p>
+      </div>
+    </div>
+
+    <div class="demo">
+      <p class="fold" aria-hidden="true">Fold here</p>
+      <div class="strip">
+        <div class="card back">
+          <!-- script.js replaces this picture with boxes you can select. -->
+          <div id="card-back"><img src="images/card-back.svg" alt="Back of a card with a fake password in 24 boxes. Boxes 3 and 8 are empty." width="972" height="612"></div>
+        </div>
+        <div class="card front">
+          <img id="card-front" src="images/theme-sunset.svg" alt="Front of the card, with the Sunset picture" width="972" height="612">
+          <span class="title">Example email</span>
+        </div>
+      </div>
+      <div class="controls" id="controls" hidden>
+        <p id="status" role="status"></p>
+        <fieldset>
+          <legend>Theme</legend>
+          <div id="themes"></div>
+        </fieldset>
+      </div>
+    </div>
+  </section>
+
+  <section class="make wrap" id="make">
+    <h2>From the form to your wallet</h2>
+    <div class="step">
+      <div>
+        <h3>1. Fill in the form</h3>
+        <p>Type the password and choose how many boxes the card has, from 4 to 36. Add a title and a hint that only you understand.</p>
+        <p>List the boxes to leave empty, then memorize those characters. A filled dot under a box marks a capital letter, so C and c don’t get mixed up.</p>
+      </div>
+      <img class="shot" src="images/app.png" alt="The app on Windows: the form on the left and a preview of both sides of the card on the right" width="1726" height="1771" loading="lazy">
+    </div>
+    <div class="step">
+      <div>
+        <h3>2. Print, cut and fold</h3>
+        <p>You get one, two or three copies on an A4 page. Print it at 100%, and check the size with the 10 cm line on the page.</p>
+        <p>Cut along the dashed outline, fold at the mark with the picture outside, and glue the halves together.</p>
+      </div>
+      <img class="sheet" src="images/sheet.svg" alt="The printed A4 page: three copies of the card, each with its two sides next to each other, then a 10 cm line and the steps" width="210" height="297" loading="lazy">
+    </div>
+  </section>
+
+  <section class="band" id="privacy">
+    <div class="wrap facts">
+      <div>
+        <h2>What the app does with your password</h2>
+        <ul>
+          <li>It has no network code, so it can’t send your password anywhere.</li>
+          <li>It never saves what you type. It remembers only your theme and the number of copies.</li>
+          <li>Printing writes no file. The print queue and some printers may keep the job for a while.</li>
+          <li>A PDF is a temporary file that the app tries to delete when you clear the form or close the app. You can open its folder and check.</li>
+        </ul>
+        <p><a href="privacy.html">Read the privacy policy</a></p>
+      </div>
+      <div>
+        <h2>What it doesn’t do</h2>
+        <p>Password Card is not a password manager. It doesn’t store, fill in, sync or recover your passwords.</p>
+        <p>Anyone who finds the card can read what’s on it. Keep it somewhere safe, and leave a few boxes empty.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="download wrap" id="download">
+    <h2>Download Password Card 1.3</h2>
+    <div class="files">
+      <div>
+        <h3>Windows</h3>
+        <p>Windows 10 version 1809 or later, 64-bit. Run the installer. It doesn’t need administrator rights.</p>
+        <p><a class="button" href="https://github.com/salawnah/PasswordCard/releases/download/v1.3/PasswordCard-Setup-1.3.exe">Download for Windows</a> <span class="size">75 MB</span></p>
+      </div>
+      <div>
+        <h3>Mac</h3>
+        <p>macOS 12 or later. Unzip the file, then move Password Card to your Applications folder.</p>
+        <p><a class="button" href="https://github.com/salawnah/PasswordCard/releases/download/v1.3/PasswordCard-Mac-1.3.zip">Download for Mac</a> <span class="size">25 MB</span></p>
+        <p>macOS blocks the app the first time you open it. To allow it, go to System Settings &gt; Privacy &amp; Security, scroll down and choose Open Anyway.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Made by <a href="https://alawnah.com">Sameer Alawnah</a>. © 2026, MIT License.</p>
+  <p><a href="privacy.html">Privacy policy</a> <a href="https://github.com/salawnah/PasswordCard">Source on GitHub</a></p>
+</footer>
+</body>
+</html>
