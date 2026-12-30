@@ -39,7 +39,7 @@ dotnet build -t:Run -f net10.0-maccatalyst
 
 - The app has no network code and never saves what you type. It remembers only the theme and the number of copies you picked.
 - **Print** opens the system print dialog and the app writes no file. The system’s print queue, and some printers, may keep the job for a while.
-- The PDF is a temporary file. The app deletes it when you clear the form, make another PDF, or close or reopen the app. A PDF that is still open in a viewer is deleted the next time the app starts.
+- The PDF is a temporary file. The app tries to delete it when you clear the form, make another PDF, or close or reopen the app. This is best effort: a crash, or a viewer that still has the PDF open, can leave it behind until the app next starts, or longer. **Show temporary files** opens its folder, so you can check.
 - A copy you save, from the save dialog on a Mac or from the PDF viewer on Windows, is yours to delete.
 
 ## Where things are

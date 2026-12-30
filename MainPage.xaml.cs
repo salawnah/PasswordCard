@@ -136,6 +136,18 @@ public partial class MainPage : ContentPage
         }
     }
 
+    private async void OnShowFilesClicked(object? sender, EventArgs e)
+    {
+        try
+        {
+            if (!await PdfFile.ShowFolderAsync()) await DisplayAlertAsync("Couldn’t open the folder", FileSystem.CacheDirectory, "OK");
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlertAsync("Couldn’t open the folder", ex.Message, "OK");
+        }
+    }
+
     private void OnClearClicked(object? sender, EventArgs e)
     {
         TitleEntry.Text = HintEntry.Text = PasswordEntry.Text = BlankEntry.Text = "";

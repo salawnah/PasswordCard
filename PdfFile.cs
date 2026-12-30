@@ -13,6 +13,20 @@ public static class PdfFile
         return path;
     }
 
+    /// <summary>Opens the folder with the temporary PDF in Finder or File Explorer. Returns false if it can't.</summary>
+    public static async Task<bool> ShowFolderAsync()
+    {
+        var folder = Directory.CreateDirectory(FileSystem.CacheDirectory).FullName;
+#if MACCATALYST
+        using var url = Foundation.NSUrl.CreateFileUrl(folder, true, null);
+        return await UIKit.UIApplication.SharedApplication.OpenUrlAsync(url, new UIKit.UIApplicationOpenUrlOptions());
+#elif WINDOWS
+        return await Windows.System.Launcher.LaunchFolderPathAsync(folder);
+#else
+        return await Task.FromResult(false);
+#endif
+    }
+
     public static void DeleteAll()
     {
         if (!Directory.Exists(FileSystem.CacheDirectory)) return;

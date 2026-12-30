@@ -80,6 +80,8 @@
                 </Grid>
                 <Button Text="Clear form" Clicked="OnClearClicked"
                         BackgroundColor="Transparent" TextColor="{DynamicResource Accent}" />
+                <Button Text="Show temporary files" Clicked="OnShowFilesClicked"
+                        BackgroundColor="Transparent" TextColor="{DynamicResource Accent}" />
                 <!-- Shown on Windows only: a Mac has About in the menu bar. -->
                 <Button x:Name="AboutButton" Text="About" IsVisible="False"
                         BackgroundColor="Transparent" TextColor="{DynamicResource Accent}" />
