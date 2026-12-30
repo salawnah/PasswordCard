@@ -28,10 +28,10 @@ The icon is `Resources/AppIcon/appicon.svg`. After changing it, run `installer\m
 
 ## Run it on a Mac
 
-Install the .NET 10 SDK and Xcode, then:
+Install the .NET 10 SDK and Xcode (the full app, not only the Command Line Tools), open Xcode once to finish its setup, then:
 
 ```
-sudo dotnet workload install maui
+sudo dotnet workload install maui-maccatalyst
 dotnet build -t:Run -f net10.0-maccatalyst
 ```
 
@@ -40,7 +40,7 @@ dotnet build -t:Run -f net10.0-maccatalyst
 - The app has no network code and never saves what you type. It remembers only the theme and the number of copies you picked.
 - **Print** opens the system print dialog and the app writes no file. The system’s print queue, and some printers, may keep the job for a while.
 - The PDF is a temporary file. The app deletes it when you clear the form, make another PDF, or close or reopen the app. A PDF that is still open in a viewer is deleted the next time the app starts.
-- A copy you save from the PDF viewer is yours to delete.
+- A copy you save, from the save dialog on a Mac or from the PDF viewer on Windows, is yours to delete.
 
 ## Where things are
 
@@ -52,6 +52,8 @@ dotnet build -t:Run -f net10.0-maccatalyst
 | `Card/CardTheme.cs` | The themes: colors and front pictures |
 | `Card/SheetPdf.cs` | The A4 page and where the copies go |
 | `Platforms/*/CardPrinter.cs` | Printing on Windows and Mac |
+| `Platforms/MacCatalyst/PdfSaver.cs` | The save dialog for the PDF on a Mac |
+| `Platforms/MacCatalyst/Entitlements.plist` | What the Mac sandbox lets the app do, such as print and save files |
 | `Card/CardFont.cs`, `Card/PdfPage.cs` | Letter shapes and PDF writing |
 
 Font: JetBrains Mono NL, under the SIL Open Font License (`Resources/JetBrainsMono-OFL.txt`).

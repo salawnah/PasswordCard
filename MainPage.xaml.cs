@@ -114,8 +114,13 @@ public partial class MainPage : ContentPage
         try
         {
             var path = await PdfFile.WriteAsync(SheetPdf.Create(card, _preview.Theme, _copies));
+#if MACCATALYST
+            // Opening a file on a Mac shows the share menu, so ask where to save it instead.
+            if (!await PdfSaver.SaveAsync(path)) PdfFile.DeleteAll();
+#else
             var opened = await Launcher.Default.OpenAsync(new OpenFileRequest("Password card", new ReadOnlyFile(path, "application/pdf")));
             if (!opened) await DisplayAlertAsync("Couldn’t open the PDF", "Install a PDF viewer, then try again.", "OK");
+#endif
         }
         catch (Exception ex)
         {
