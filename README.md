@@ -72,6 +72,10 @@ dotnet build -t:Run -f net10.0-maccatalyst
 | `Card/CardFont.cs`, `Card/PdfPage.cs` | Letter shapes and PDF writing |
 | `Licenses/` | License texts of the other components, copied into the app |
 
+## Credits
+
+Made by Sameer Alawnah ([alawnah.com](https://alawnah.com)), with help from [Claude](https://claude.com), by Anthropic.
+
 ## License
 
 Password Card is under the [MIT License](LICENSE), © 2026 Sameer Alawnah ([alawnah.com](https://alawnah.com)).
