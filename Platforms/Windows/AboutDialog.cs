@@ -16,6 +16,9 @@ public static class AboutDialog
             Text("Sameer Alawnah"),
             Link("sameer@alawnah.com", "mailto:sameer@alawnah.com"),
             Link("alawnah.com", "https://alawnah.com")));
+        content.Children.Add(Group("Website and source code",
+            Link("alawnah.com/pcard", "https://alawnah.com/pcard"),
+            Link("github.com/salawnah/PasswordCard", "https://github.com/salawnah/PasswordCard")));
         content.Children.Add(Group("Built with help from", Text("Claude, by Anthropic")));
         content.Children.Add(Group("License", Text("Password Card is under the MIT License.")));
         var licenses = new Controls.HyperlinkButton { Content = "Open the license texts", Padding = new Xaml.Thickness(0, 2, 0, 2) };

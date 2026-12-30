@@ -2,6 +2,8 @@
 
 A .NET MAUI app for Windows and Mac. Fill in the form, then print it or make a PDF: one A4 page with one, two or three copies of the same card, each at credit card size (85.6 × 54 mm). Choose how many boxes the card has, from 4 to 36, to suit your password. Pick a theme to change the colors and the picture.
 
+**Website:** [alawnah.com/pcard](https://alawnah.com/pcard), where you can try the card and download the app.
+
 > **This is not a password manager.** Password Card only helps you keep a password offline, on a printed card. It doesn’t store, fill in, sync or recover your passwords. Anyone who finds the card can read what’s on it, so keep it somewhere safe and leave a few boxes empty for characters you memorize.
 
 ## Screenshots
