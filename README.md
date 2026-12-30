@@ -85,4 +85,4 @@ That license doesn’t cover the other components in the app, which keep their o
 | Windows App SDK, Win2D (Windows only) | Microsoft license terms |
 | WebView2 (Windows only) | BSD-style |
 
-Their texts are in `Licenses/`. After updating .NET or a package, update them too.
+Their texts are in `Licenses/`.
