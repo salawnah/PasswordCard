@@ -24,6 +24,10 @@ public partial class MainPage : ContentPage
         LengthPicker.ItemsSource = Enumerable.Range(CardData.MinLength, CardData.MaxLength - CardData.MinLength + 1).Select(n => n.ToString()).ToList();
         LengthPicker.SelectedIndex = CardData.DefaultLength - CardData.MinLength;
         Refresh();
+#if WINDOWS
+        AboutButton.IsVisible = true;
+        AboutButton.Clicked += async (_, _) => await AboutDialog.ShowAsync(Window);
+#endif
     }
 
     private void OnFormChanged(object? sender, TextChangedEventArgs e) => Refresh();

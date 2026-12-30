@@ -54,6 +54,7 @@ dotnet build -t:Run -f net10.0-maccatalyst
 | `Platforms/*/CardPrinter.cs` | Printing on Windows and Mac |
 | `Platforms/MacCatalyst/PdfSaver.cs` | The save dialog for the PDF on a Mac |
 | `Platforms/MacCatalyst/Entitlements.plist` | What the Mac sandbox lets the app do, such as print and save files |
+| `Platforms/Windows/AboutDialog.cs`, `Platforms/MacCatalyst/Credits.rtf` | The About text on Windows and Mac: keep the two the same |
 | `Card/CardFont.cs`, `Card/PdfPage.cs` | Letter shapes and PDF writing |
 
 Font: JetBrains Mono NL, under the SIL Open Font License (`Resources/JetBrainsMono-OFL.txt`).
