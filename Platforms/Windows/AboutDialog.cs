@@ -13,10 +13,20 @@ public static class AboutDialog
         content.Children.Add(Text("Makes a password card the size of a credit card. Fill in the form, pick a theme, then print it or save it as a PDF, with one to three copies on an A4 page."));
         content.Children.Add(Text("The app has no network code and never saves what you type, unless you save a PDF."));
         content.Children.Add(Group("Author",
+            Text("Sameer Alawnah"),
             Link("sameer@alawnah.com", "mailto:sameer@alawnah.com"),
             Link("alawnah.com", "https://alawnah.com")));
         content.Children.Add(Group("Built with help from", Text("Claude, by Anthropic")));
-        content.Children.Add(Text("© 2026 sameer@alawnah.com"));
+        content.Children.Add(Group("License", Text("Password Card is under the MIT License.")));
+        var licenses = new Controls.HyperlinkButton { Content = "Open the license texts", Padding = new Xaml.Thickness(0, 2, 0, 2) };
+        licenses.Click += async (_, _) => await Windows.System.Launcher.LaunchFolderPathAsync(Path.Combine(AppContext.BaseDirectory, "Licenses"));
+        content.Children.Add(Group("Other components",
+            Text(".NET and .NET MAUI: MIT License"),
+            Text("Windows App SDK and Win2D: Microsoft license terms"),
+            Text("WebView2: BSD-style license"),
+            Text("JetBrains Mono font: SIL Open Font License 1.1"),
+            licenses));
+        content.Children.Add(Text("© 2026 Sameer Alawnah (alawnah.com)"));
 
         var dialog = new Controls.ContentDialog
         {

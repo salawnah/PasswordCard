@@ -56,5 +56,19 @@ dotnet build -t:Run -f net10.0-maccatalyst
 | `Platforms/MacCatalyst/Entitlements.plist` | What the Mac sandbox lets the app do, such as print and save files |
 | `Platforms/Windows/AboutDialog.cs`, `Platforms/MacCatalyst/Credits.rtf` | The About text on Windows and Mac: keep the two the same |
 | `Card/CardFont.cs`, `Card/PdfPage.cs` | Letter shapes and PDF writing |
+| `Licenses/` | License texts of the other components, copied into the app |
 
-Font: JetBrains Mono NL, under the SIL Open Font License (`Resources/JetBrainsMono-OFL.txt`).
+## License
+
+Password Card is under the [MIT License](LICENSE), © 2026 Sameer Alawnah ([alawnah.com](https://alawnah.com)).
+
+That license doesn’t cover the other components in the app, which keep their own:
+
+| Component | License |
+|---|---|
+| .NET, .NET MAUI, .NET for Mac Catalyst | MIT |
+| JetBrains Mono NL font | SIL Open Font License 1.1 (`Resources/JetBrainsMono-OFL.txt`) |
+| Windows App SDK, Win2D (Windows only) | Microsoft license terms |
+| WebView2 (Windows only) | BSD-style |
+
+Their texts are in `Licenses/`. After updating .NET or a package, update them too.

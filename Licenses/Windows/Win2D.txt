@@ -1,0 +1,4 @@
+Win2D
+© Microsoft Corporation. All rights reserved.
+
+License terms: http://www.microsoft.com/web/webpi/eula/eula_win2d_10012014.htm
